@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pixel Journal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: hsl(210, 50%, 20%);
+            --secondary-color: hsl(210, 50%, 90%);
+            --accent-color: hsl(340, 70%, 50%);
+            --background-color: hsl(210, 50%, 95%);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            width: 100%;
+            padding: 20px;
+            background: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .search-bar {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+        }
+        .search-bar input {
+            padding: 10px;
+            border: 1px solid var(--primary-color);
+            border-radius: 24px;
+            width: 300px;
+            transition: all 0.3s;
+        }
+        .search-bar input:focus {
+            outline: none;
+            box-shadow: 0 0 5px var(--accent-color);
+        }
+        .categories {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .category {
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .category:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow);
+        }
+        .posts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            width: 100%;
+        }
+        .post {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+        .post:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        }
+        .featured {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .newsletter {
+            margin: 20px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            text-align: center;
+        }
+        .newsletter input {
+            padding: 10px;
+            border: 1px solid var(--primary-color);
+            border-radius: 24px;
+            width: 200px;
+            transition: all 0.3s;
+        }
+        .newsletter input:focus {
+            outline: none;
+            box-shadow: 0 0 5px var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>The Pixel Journal</h1>
+    </header>
+    <div class="search-bar">
+        <input type="text" id="search" placeholder="Search posts..." oninput="filterPosts()">
+    </div>
+    <div class="categories">
+        <div class="category" onclick="filterByCategory('Design')">Design</div>
+        <div class="category" onclick="filterByCategory('Technology')">Technology</div>
+        <div class="category" onclick="filterByCategory('Lifestyle')">Lifestyle</div>
+    </div>
+    <div class="featured">
+        <h2>Featured Article</h2>
+        <p>Estimated reading time: <span id="reading-time">5 min</span></p>
+    </div>
+    <div class="posts" id="posts">
+        <div class="post" data-category="Design">
+            <h3>Understanding Color Theory</h3>
+            <p>Author: Jane Doe</p>
+            <p>Estimated reading time: 4 min</p>
+        </div>
+        <div class="post" data-category="Technology">
+            <h3>The Future of AI</h3>
+            <p>Author: John Smith</p>
+            <p>Estimated reading time: 6 min</p>
+        </div>
+        <div class="post" data-category="Lifestyle">
+            <h3>Minimalism in Daily Life</h3>
+            <p>Author: Emily Johnson</p>
+            <p>Estimated reading time: 3 min</p>
+        </div>
+    </div>
+    <div class="newsletter">
+        <h3>Subscribe to our Newsletter</h3>
+        <input type="email" placeholder="Your email..." id="email">
+        <button onclick="subscribe()">Subscribe</button>
+    </div>
+    <script>
+        function filterPosts() {
+            const searchInput = document.getElementById('search').value.toLowerCase();
+            const posts = document.querySelectorAll('.post');
+            posts.forEach(post => {
+                const title = post.querySelector('h3').innerText.toLowerCase();
+                post.style.display = title.includes(searchInput) ? 'block' : 'none';
+            });
+        }
+
+        function filterByCategory(category) {
+            const posts = document.querySelectorAll('.post');
+            posts.forEach(post => {
+                post.style.display = post.dataset.category === category ? 'block' : 'none';
+            });
+        }
+
+        function subscribe() {
+            const email = document.getElementById('email').value;
+            if (email) {
+                alert('Thank you for subscribing!');
+            } else {
+                alert('Please enter a valid email.');
+            }
+        }
+    </script>
+</body>
+</html>
